@@ -1,0 +1,132 @@
+import { useEffect, useRef, useState } from 'react';
+import { Activity, Clock, Shield, Zap } from 'lucide-react';
+
+const comparisonData = [
+  { feature: 'Dry eye at 6 months', traditional: '20–40%', biolasik: '<10%', icon: Activity },
+  { feature: 'Therapeutic residence', traditional: 'Minutes', biolasik: 'Days–weeks', icon: Clock },
+  { feature: 'Dosing control', traditional: 'Patient-dependent', biolasik: 'Device-controlled', icon: Shield },
+  { feature: 'Nerve recovery at 1 year', traditional: '~44%', biolasik: '70–85%', icon: Zap },
+];
+
+export default function BenefitsSection() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section ref={sectionRef} id="benefits" className="relative w-full min-h-screen overflow-hidden">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 w-full h-full"
+        style={{
+          backgroundImage: 'url(/clinical_closeup.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      />
+      
+      {/* Overlays */}
+      <div className="absolute inset-0 bg-[rgba(11,15,23,0.55)]" />
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(11,15,23,0.4)_100%)]" />
+
+      {/* Content */}
+      <div className="relative z-10 min-h-screen flex items-center">
+        <div className="w-full px-6 md:px-[6vw] py-24">
+          {/* Top Row */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            {/* Chapter Card */}
+            <div className={`chapter-card max-w-md transition-all duration-700 ${
+              isVisible ? 'translate-x-0 opacity-100' : '-translate-x-12 opacity-0'
+            }`}>
+              <span className="label-accent block mb-3">CHAPTER</span>
+              <span className="text-5xl md:text-6xl font-bold text-[#F4F6FB] block mb-3">04</span>
+              <h2 className="text-xl md:text-2xl font-bold text-[#F4F6FB]">
+                Clinical Benefits
+              </h2>
+              <p className="text-[#A9B3C2] text-sm mt-2">
+                Evidence-based advantages transforming patient outcomes
+              </p>
+            </div>
+
+            {/* Metric Card */}
+            <div className={`chapter-card lg:ml-auto max-w-md transition-all duration-700 delay-200 ${
+              isVisible ? 'translate-x-0 opacity-100' : 'translate-x-12 opacity-0'
+            }`}>
+              <div className="flex items-center gap-3 mb-3">
+                <Activity className="w-5 h-5 text-[#2EC4B6]" />
+                <span className="label-accent">NERVE RECOVERY</span>
+              </div>
+              <span className="text-5xl md:text-6xl font-bold text-[#2EC4B6] block mb-2">
+                70–85%
+              </span>
+              <p className="text-[#A9B3C2] text-sm">
+                Projected nerve recovery at 1 year (vs. ~44% traditional)
+              </p>
+            </div>
+          </div>
+
+          {/* Comparison Table */}
+          <div className={`content-card transition-all duration-700 delay-400 ${
+            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'
+          }`}>
+            <h3 className="text-lg font-semibold text-[#F4F6FB] mb-4">
+              Traditional LASIK vs. BioLASIK Enhancement
+            </h3>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b border-[rgba(244,246,251,0.08)]">
+                    <th className="text-left py-3 px-2 text-[#A9B3C2] text-xs font-semibold uppercase tracking-wider">Feature</th>
+                    <th className="text-left py-3 px-2 text-[#A9B3C2] text-xs font-semibold uppercase tracking-wider">Traditional LASIK</th>
+                    <th className="text-left py-3 px-2 text-[#2EC4B6] text-xs font-semibold uppercase tracking-wider">BioLASIK</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonData.map((row, index) => (
+                    <tr 
+                      key={index} 
+                      className={`border-b border-[rgba(244,246,251,0.04)] transition-all duration-500 ${
+                        isVisible ? 'translate-x-0 opacity-100' : '-translate-x-4 opacity-0'
+                      }`}
+                      style={{ transitionDelay: `${500 + index * 100}ms` }}
+                    >
+                      <td className="py-3 px-2">
+                        <div className="flex items-center gap-2">
+                          <row.icon className="w-4 h-4 text-[#A9B3C2]" />
+                          <span className="text-[#F4F6FB] text-sm">{row.feature}</span>
+                        </div>
+                      </td>
+                      <td className="py-3 px-2">
+                        <span className="text-[#A9B3C2] text-sm">{row.traditional}</span>
+                      </td>
+                      <td className="py-3 px-2">
+                        <span className="text-[#2EC4B6] font-semibold text-sm">{row.biolasik}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
